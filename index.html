@@ -13,6 +13,8 @@
       --gold: #f5d78e;
       --cream: #fff8e8;
       --muted: #d8e4e8;
+      --red: #d94b59;
+      --red-light: #ff8a8f;
     }
     * { box-sizing: border-box; }
     body {
@@ -26,8 +28,9 @@
       font-family: Arial, Helvetica, sans-serif;
       color: var(--cream);
       background:
-        radial-gradient(circle at 50% 15%, rgba(34, 89, 105, .55), transparent 42%),
-        radial-gradient(circle at 10% 90%, rgba(117, 35, 53, .28), transparent 38%),
+        radial-gradient(circle at 50% 15%, rgba(34, 89, 105, .48), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(190, 40, 55, .24), transparent 36%),
+        radial-gradient(circle at 10% 90%, rgba(190, 40, 55, .34), transparent 40%),
         linear-gradient(145deg, #061522, var(--night) 55%, #0b2b36);
     }
     .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
@@ -49,9 +52,10 @@
       padding: clamp(34px, 7vw, 64px);
       text-align: center;
       border: 1px solid rgba(245, 215, 142, .38);
+      border-top: 3px solid rgba(217, 75, 89, .85);
       border-radius: 28px;
-      background: linear-gradient(150deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
-      box-shadow: 0 24px 80px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.12);
+      background: linear-gradient(150deg, rgba(190, 50, 65, .13), rgba(255,255,255,.055) 45%, rgba(255,255,255,.025));
+      box-shadow: 0 24px 80px rgba(0,0,0,.35), 0 0 42px rgba(190,40,55,.13), inset 0 1px rgba(255,255,255,.12);
       backdrop-filter: blur(12px);
       animation: arrive 1s ease-out both;
     }
@@ -60,7 +64,7 @@
       position: absolute;
       width: 34px;
       height: 34px;
-      border-color: var(--gold);
+      border-color: var(--red);
       opacity: .65;
     }
     main::before { top: 14px; left: 14px; border-top: 1px solid; border-left: 1px solid; }
@@ -89,7 +93,7 @@
     h1 span {
       display: block;
       margin-top: 14px;
-      color: var(--gold);
+      color: var(--red-light);
       font-size: clamp(28px, 6vw, 44px);
       font-style: italic;
     }
@@ -108,8 +112,8 @@
       box-shadow: 0 5px 18px rgba(0,0,0,.28);
     }
     .flag span { color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-    .connection { display: flex; align-items: center; gap: 8px; color: var(--gold); }
-    .connection::before, .connection::after { content: ""; width: 28px; height: 1px; background: rgba(245,215,142,.55); }
+    .connection { display: flex; align-items: center; gap: 8px; color: var(--red-light); }
+    .connection::before, .connection::after { content: ""; width: 28px; height: 1px; background: rgba(217,75,89,.65); }
     .dedication {
       margin: 0 0 22px;
       font-family: Georgia, serif;
