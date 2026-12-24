@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071c2c">
+  <meta name="description" content="Un joyeux Noël pour Maman et Papa, de la France à la Grèce.">
+  <title>Joyeux Noël, Maman &amp; Papa</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #071c2c;
+      --gold: #f5d78e;
+      --cream: #fff8e8;
+      --muted: #d8e4e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 32px 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(34, 89, 105, .55), transparent 42%),
+        radial-gradient(circle at 10% 90%, rgba(117, 35, 53, .28), transparent 38%),
+        linear-gradient(145deg, #061522, var(--night) 55%, #0b2b36);
+    }
+    .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .snow span {
+      position: absolute;
+      top: -6vh;
+      color: white;
+      line-height: 1;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    @keyframes fall {
+      to { transform: translate(var(--drift), 112vh) rotate(180deg); }
+    }
+    main {
+      position: relative;
+      width: min(100%, 680px);
+      padding: clamp(34px, 7vw, 64px);
+      text-align: center;
+      border: 1px solid rgba(245, 215, 142, .38);
+      border-radius: 28px;
+      background: linear-gradient(150deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      box-shadow: 0 24px 80px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      animation: arrive 1s ease-out both;
+    }
+    main::before, main::after {
+      content: "";
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-color: var(--gold);
+      opacity: .65;
+    }
+    main::before { top: 14px; left: 14px; border-top: 1px solid; border-left: 1px solid; }
+    main::after { right: 14px; bottom: 14px; border-right: 1px solid; border-bottom: 1px solid; }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .star { color: var(--gold); font-size: 34px; line-height: 1; margin-bottom: 16px; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(44px, 10vw, 76px);
+      font-weight: 400;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    h1 span {
+      display: block;
+      margin-top: 14px;
+      color: var(--gold);
+      font-size: clamp(28px, 6vw, 44px);
+      font-style: italic;
+    }
+    .flags {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin: 34px 0 26px;
+    }
+    .flag { display: grid; justify-items: center; gap: 9px; }
+    .flag svg {
+      width: 66px;
+      height: 44px;
+      border-radius: 5px;
+      box-shadow: 0 5px 18px rgba(0,0,0,.28);
+    }
+    .flag span { color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .connection { display: flex; align-items: center; gap: 8px; color: var(--gold); }
+    .connection::before, .connection::after { content: ""; width: 28px; height: 1px; background: rgba(245,215,142,.55); }
+    .dedication {
+      margin: 0 0 22px;
+      font-family: Georgia, serif;
+      color: var(--gold);
+      font-size: clamp(21px, 4vw, 27px);
+      font-style: italic;
+    }
+    .message {
+      max-width: 510px;
+      margin: 0 auto 14px;
+      color: var(--muted);
+      font-size: clamp(16px, 3vw, 18px);
+      line-height: 1.75;
+      text-wrap: balance;
+    }
+    .signature {
+      margin: 28px 0 0;
+      color: var(--cream);
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-style: italic;
+    }
+    .flake { margin-top: 24px; color: var(--gold); font-size: 24px; opacity: .85; }
+    @media (max-width: 420px) {
+      .flags { gap: 12px; }
+      .connection::before, .connection::after { width: 14px; }
+      .flag svg { width: 56px; height: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main { animation: none; }
+      .snow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <main>
+    <div class="star" aria-hidden="true">✦</div>
+    <p class="eyebrow">25 décembre</p>
+    <h1>Joyeux Noël<span>Maman &amp; Papa</span></h1>
+    <div class="flags" aria-label="De la France à la Grèce">
+      <div class="flag">
+        <svg viewBox="0 0 60 40" role="img" aria-label="Drapeau français">
+          <rect width="20" height="40" fill="#0055a4"/>
+          <rect x="20" width="20" height="40" fill="#ffffff"/>
+          <rect x="40" width="20" height="40" fill="#ef4135"/>
+        </svg>
+        <span>France</span>
+      </div>
+      <div class="connection" aria-hidden="true">✦</div>
+      <div class="flag">
+        <svg viewBox="0 0 60 40" role="img" aria-label="Drapeau grec">
+          <rect width="60" height="40" fill="#0d5eaf"/>
+          <path d="M0 4.44H60V8.89H0zM0 13.33H60V17.78H0zM0 22.22H60V26.67H0zM0 31.11H60V35.56H0z" fill="#ffffff"/>
+          <rect width="22.22" height="22.22" fill="#0d5eaf"/>
+          <path d="M8.89 0H13.33V22.22H8.89zM0 8.89H22.22V13.33H0z" fill="#ffffff"/>
+        </svg>
+        <span>Grèce</span>
+      </div>
+    </div>
+    <p class="dedication">Deux pays, un même amour.</p>
+    <p class="message">De la France à la Grèce, je vous souhaite un Noël rempli de douceur, de joie et de beaux moments ensemble.</p>
+    <p class="message">Merci pour votre amour, votre tendresse et tout ce que vous êtes.</p>
+    <p class="signature">Avec tout mon amour.</p>
+    <div class="flake" aria-hidden="true">❄</div>
+  </main>
+  <script>
+    (function () {
+      if (window.matchMedia("prefers-reduced-motion: reduce").matches) return;
+      var snow = document.querySelector(".snow");
+      for (var i = 0; i < 42; i++) {
+        var flake = document.createElement("span");
+        flake.textContent = "•";
+        flake.style.left = (Math.random() * 100) + "%";
+        flake.style.fontSize = (4 + Math.random() * 7) + "px";
+        flake.style.opacity = String(0.25 + Math.random() * 0.55);
+        flake.style.animationDuration = (7 + Math.random() * 9) + "s";
+        flake.style.animationDelay = (-Math.random() * 14) + "s";
+        flake.style.setProperty("--drift", (-45 + Math.random() * 90) + "px");
+        snow.appendChild(flake);
+      }
+    }());
+  </script>
+</body>
+</html>
