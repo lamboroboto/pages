@@ -137,7 +137,38 @@
       font-style: italic;
     }
     .flake { margin-top: 24px; color: var(--gold); font-size: 24px; opacity: .85; }
+    .language-toggle {
+      display: flex;
+      width: max-content;
+      gap: 4px;
+      margin: 0 auto 26px;
+      padding: 4px;
+      border: 1px solid rgba(245, 215, 142, .28);
+      border-radius: 999px;
+      background: rgba(4, 17, 26, .38);
+    }
+    .language-button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .language-button:hover { color: var(--cream); background: rgba(255,255,255,.07); }
+    .language-button[aria-pressed="true"] {
+      background: var(--red);
+      color: #ffffff;
+      box-shadow: 0 3px 12px rgba(190,40,55,.25);
+    }
+    .language-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     @media (max-width: 420px) {
+      .language-toggle { margin-bottom: 22px; }
+      .language-button { padding: 7px 10px; font-size: 12px; }
       .flags { gap: 12px; }
       .connection::before, .connection::after { width: 14px; }
       .flag svg { width: 56px; height: 38px; }
@@ -145,42 +176,114 @@
     @media (prefers-reduced-motion: reduce) {
       main { animation: none; }
       .snow { display: none; }
+      .language-button { transition: none; }
     }
   </style>
 </head>
 <body>
   <div class="snow" aria-hidden="true"></div>
   <main>
+    <div class="language-toggle" role="group" aria-label="Langue / Γλώσσα">
+      <button type="button" class="language-button" lang="fr" data-language="fr" aria-pressed="true">Français</button>
+      <button type="button" class="language-button" lang="el" data-language="el" aria-pressed="false">Ελληνικά</button>
+    </div>
     <div class="star" aria-hidden="true">✦</div>
-    <p class="eyebrow">25 décembre</p>
+    <p class="eyebrow" data-i18n="eyebrow">25 décembre</p>
     <h1>Joyeux Noël<span>Maman &amp; Papa</span></h1>
-    <div class="flags" aria-label="France et anarchisme">
+    <div class="flags" aria-label="France et anarchisme" data-i18n-aria="flagsLabel">
       <div class="flag">
-        <svg viewBox="0 0 60 40" role="img" aria-label="Drapeau français">
+        <svg viewBox="0 0 60 40" role="img" aria-label="Drapeau français" data-i18n-aria="frenchFlag">
           <rect width="20" height="40" fill="#0055a4"/>
           <rect x="20" width="20" height="40" fill="#ffffff"/>
           <rect x="40" width="20" height="40" fill="#ef4135"/>
         </svg>
-        <span>France</span>
+        <span data-i18n="france">France</span>
       </div>
       <div class="connection" aria-hidden="true">✦</div>
       <div class="flag">
-        <svg viewBox="0 0 60 40" role="img" aria-label="Drapeau anarchiste">
+        <svg viewBox="0 0 60 40" role="img" aria-label="Drapeau anarchiste" data-i18n-aria="anarchistFlag">
           <rect width="60" height="40" fill="#111111"/>
           <g fill="none" stroke="#d32f2f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="30" cy="20" r="12.5"/>
             <path d="M21.5 28L30 10.5L38.5 28M24.5 22.5H35.5"/>
           </g>
         </svg>
-        <span>Anarchisme</span>
+        <span data-i18n="anarchism">Anarchisme</span>
       </div>
     </div>
-    <p class="dedication">Deux pays, un même amour.</p>
-    <p class="message">De la France à la Grèce, je vous souhaite un Noël rempli de douceur, de joie et de beaux moments ensemble.</p>
-    <p class="message">Merci pour votre amour, votre tendresse et tout ce que vous êtes.</p>
-    <p class="signature">Avec tout mon amour.</p>
+    <p class="dedication" data-i18n="dedication">Deux pays, un même amour.</p>
+    <p class="message" data-i18n="message1">De la France à la Grèce, je vous souhaite un Noël rempli de douceur, de joie et de beaux moments ensemble.</p>
+    <p class="message" data-i18n="message2">Merci pour votre amour, votre tendresse et tout ce que vous êtes.</p>
+    <p class="signature" data-i18n="signature">Avec tout mon amour.</p>
     <div class="flake" aria-hidden="true">❄</div>
   </main>
+  <script>
+    (function () {
+      var translations = {
+        fr: {
+          title: "Joyeux Noël, Maman & Papa",
+          description: "Un joyeux Noël pour Maman et Papa, de la France à la Grèce.",
+          eyebrow: "25 décembre",
+          heading: "Joyeux Noël<span>Maman &amp; Papa</span>",
+          flagsLabel: "France et anarchisme",
+          frenchFlag: "Drapeau français",
+          france: "France",
+          anarchistFlag: "Drapeau anarchiste",
+          anarchism: "Anarchisme",
+          dedication: "Deux pays, un même amour.",
+          message1: "De la France à la Grèce, je vous souhaite un Noël rempli de douceur, de joie et de beaux moments ensemble.",
+          message2: "Merci pour votre amour, votre tendresse et tout ce que vous êtes.",
+          signature: "Avec tout mon amour."
+        },
+        el: {
+          title: "Καλά Χριστούγεννα, Μαμά & Μπαμπά",
+          description: "Καλά Χριστούγεννα στη μαμά και τον μπαμπά, από τη Γαλλία στην Ελλάδα.",
+          eyebrow: "25 Δεκεμβρίου",
+          heading: "Καλά Χριστούγεννα<span>Μαμά &amp; Μπαμπά</span>",
+          flagsLabel: "Γαλλία και αναρχισμός",
+          frenchFlag: "Γαλλική σημαία",
+          france: "Γαλλία",
+          anarchistFlag: "Αναρχική σημαία",
+          anarchism: "Αναρχισμός",
+          dedication: "Δύο πατρίδες, μία αγάπη.",
+          message1: "Από τη Γαλλία στην Ελλάδα, σας εύχομαι Χριστούγεννα γεμάτα τρυφερότητα, χαρά και όμορφες στιγμές μαζί.",
+          message2: "Σας ευχαριστώ για την αγάπη, την τρυφερότητα και για όλα όσα είστε.",
+          signature: "Με όλη μου την αγάπη."
+        }
+      };
+      var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-language]"));
+      var textElements = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
+      var ariaElements = Array.prototype.slice.call(document.querySelectorAll("[data-i18n-aria]"));
+      function setLanguage(language) {
+        var activeLanguage = translations[language] ? language : "fr";
+        var copy = translations[activeLanguage];
+        document.documentElement.lang = activeLanguage;
+        document.title = copy.title;
+        var description = document.querySelector("meta[name=description]");
+        if (description) description.setAttribute("content", copy.description);
+        var heading = document.querySelector("h1");
+        if (heading) heading.innerHTML = copy.heading;
+        textElements.forEach(function (element) {
+          var key = element.getAttribute("data-i18n");
+          if (copy[key]) element.textContent = copy[key];
+        });
+        ariaElements.forEach(function (element) {
+          var key = element.getAttribute("data-i18n-aria");
+          if (copy[key]) element.setAttribute("aria-label", copy[key]);
+        });
+        buttons.forEach(function (button) {
+          var active = button.getAttribute("data-language") === activeLanguage;
+          button.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          setLanguage(button.getAttribute("data-language"));
+        });
+      });
+      setLanguage("fr");
+    }());
+  </script>
   <script>
     (function () {
       if (window.matchMedia("prefers-reduced-motion: reduce").matches) return;
